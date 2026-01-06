@@ -1,5 +1,6 @@
+using Gateway.Requests;
+using Gateway.Services;
 using Todo.API;
-using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 builder.Services.AddGrpcClient<Greeter.GreeterClient>(o => o.Address = new Uri("http://localhost:5069"));
-builder.Services.AddScoped<Gateway.Services.Todo>();
+builder.Services.AddGrpcClient<Todo.API.Todo.TodoClient>(o => o.Address = new Uri("http://localhost:5069"));
+builder.Services.AddScoped<Gateway.Services.TodoService>();
 
 var app = builder.Build();
 
@@ -20,15 +22,13 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/hello", (Gateway.Services.Todo todo) =>
-    {
-        return todo.Temp();
-    })
+app.MapGet("/hello", (TodoService todoService) => { todoService.Temp(); })
     .WithName("Hello");
 
-app.Run();
+app.MapPost("/todo",
+        (TodoItemRequest request, TodoService todoService) => todoService.CreateTodoItem(request))
+    .WithName("Create todo");
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+app.MapGet("/todo/{id}", (string id, TodoService todoService) => todoService.GetTodoItem(id))
+    .WithName("Get todo");
+app.Run();

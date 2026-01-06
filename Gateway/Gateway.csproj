@@ -19,5 +19,9 @@
     <ItemGroup>
         <Protobuf Include="..\Todo.API\Protos\greet.proto" GrpcServices="Client"/>
     </ItemGroup>
+    
+    <ItemGroup>
+      <Folder Include="Responses\" />
+    </ItemGroup>
 
 </Project>

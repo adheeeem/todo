@@ -1,0 +1,26 @@
+using System.Text.Json;
+using StackExchange.Redis;
+
+namespace Todo.API.Repositories;
+
+public class TodoRepository(IConnectionMultiplexer redis)
+{
+    private readonly IDatabase _database = redis.GetDatabase();
+    private const string PREFIX = "todoItem";
+
+    public async Task Create(TodoItem item)
+    {
+        item.Id = Guid.NewGuid().ToString();
+        await _database.StringSetAsync($"{PREFIX}:{item.Id}", JsonSerializer.Serialize(item));
+    }
+
+    public async Task<TodoItem> Get(string id)
+    {
+        var todoItemString = await _database.StringGetAsync($"{PREFIX}:{id}");
+
+        var todoItem = JsonSerializer.Deserialize<TodoItem>((string)todoItemString,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+        return todoItem;
+    }
+}

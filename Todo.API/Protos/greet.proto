@@ -1,5 +1,6 @@
 syntax = "proto3";
 
+import "google/protobuf/empty.proto";
 option csharp_namespace = "Todo.API";
 
 package greet;
@@ -10,6 +11,11 @@ service Greeter {
   rpc SayHello (HelloRequest) returns (HelloReply);
 }
 
+service Todo {
+  rpc CreateItem (TodoItem) returns (google.protobuf.Empty);
+  rpc GetItem (GetTodoItem) returns (TodoItem);
+}
+
 // The request message containing the user's name.
 message HelloRequest {
   string name = 1;
@@ -18,4 +24,14 @@ message HelloRequest {
 // The response message containing the greetings.
 message HelloReply {
   string message = 1;
+}
+
+message TodoItem {
+  string id = 1;
+  string name = 2;
+  bool isCompleted = 3;
+}
+
+message GetTodoItem {
+  string id = 1;
 }
