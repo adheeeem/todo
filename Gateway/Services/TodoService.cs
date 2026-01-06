@@ -11,14 +11,15 @@ public class TodoService(Greeter.GreeterClient greeterClient, Todo.API.Todo.Todo
         return foo.Message;
     }
 
-    public async Task CreateTodoItem(TodoItemRequest request)
+    public async Task<GetTodoItem> CreateTodoItem(TodoItemRequest request)
     {
         var todoItem = new TodoItem()
         {
             Name = request.Name,
             IsCompleted = request.IsCompleted
         };
-        await todoClient.CreateItemAsync(todoItem);
+        var todoItemResponse = await todoClient.CreateItemAsync(todoItem);
+        return todoItemResponse;
     }
 
     public async Task<TodoItem> GetTodoItem(string id)

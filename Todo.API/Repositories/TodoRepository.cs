@@ -8,10 +8,11 @@ public class TodoRepository(IConnectionMultiplexer redis)
     private readonly IDatabase _database = redis.GetDatabase();
     private const string PREFIX = "todoItem";
 
-    public async Task Create(TodoItem item)
+    public async Task<string> Create(TodoItem item)
     {
         item.Id = Guid.NewGuid().ToString();
         await _database.StringSetAsync($"{PREFIX}:{item.Id}", JsonSerializer.Serialize(item));
+        return item.Id;
     }
 
     public async Task<TodoItem> Get(string id)
