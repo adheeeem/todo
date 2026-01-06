@@ -1,6 +1,4 @@
-using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
-using StackExchange.Redis;
 using Todo.API.Repositories;
 
 namespace Todo.API.Services;

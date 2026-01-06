@@ -6,18 +6,18 @@ namespace Todo.API.Repositories;
 public class TodoRepository(IConnectionMultiplexer redis)
 {
     private readonly IDatabase _database = redis.GetDatabase();
-    private const string PREFIX = "todoItem";
+    private const string Prefix = "todoItem";
 
     public async Task<string> Create(TodoItem item)
     {
         item.Id = Guid.NewGuid().ToString();
-        await _database.StringSetAsync($"{PREFIX}:{item.Id}", JsonSerializer.Serialize(item));
+        await _database.StringSetAsync($"{Prefix}:{item.Id}", JsonSerializer.Serialize(item));
         return item.Id;
     }
 
     public async Task<TodoItem> Get(string id)
     {
-        var todoItemString = await _database.StringGetAsync($"{PREFIX}:{id}");
+        var todoItemString = await _database.StringGetAsync($"{Prefix}:{id}");
 
         var todoItem = JsonSerializer.Deserialize<TodoItem>((string)todoItemString,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
