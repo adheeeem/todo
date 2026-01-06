@@ -3,14 +3,8 @@ using Todo.API;
 
 namespace Gateway.Services;
 
-public class TodoService(Greeter.GreeterClient greeterClient, Todo.API.Todo.TodoClient todoClient)
+public class TodoService(Todo.API.Todo.TodoClient todoClient)
 {
-    public string Temp()
-    {
-        var foo = greeterClient.SayHello(new HelloRequest() { Name = "Panda" });
-        return foo.Message;
-    }
-
     public async Task<GetTodoItem> CreateTodoItem(TodoItemRequest request)
     {
         var todoItem = new TodoItem()

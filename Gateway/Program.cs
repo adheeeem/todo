@@ -8,9 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddGrpcClient<Greeter.GreeterClient>(o => o.Address = new Uri("http://localhost:5069"));
 builder.Services.AddGrpcClient<Todo.API.Todo.TodoClient>(o => o.Address = new Uri("http://localhost:5069"));
-builder.Services.AddScoped<Gateway.Services.TodoService>();
+builder.Services.AddScoped<TodoService>();
 
 var app = builder.Build();
 
@@ -21,9 +20,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-app.MapGet("/hello", (TodoService todoService) => { todoService.Temp(); })
-    .WithName("Hello");
 
 app.MapPost("/todo",
         (TodoItemRequest request, TodoService todoService) => todoService.CreateTodoItem(request))
