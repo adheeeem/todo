@@ -1,6 +1,5 @@
 using Gateway.Requests;
 using Gateway.Services;
-using Todo.API;
 
 var builder = WebApplication.CreateBuilder(args);
 
