@@ -3,7 +3,7 @@ using Todo.API.Repositories;
 
 namespace Todo.API.Services;
 
-public class TodoService(ILogger<TodoService> logger, TodoRepository repository) : Todo.TodoBase
+public class TodoService(TodoRepository repository) : Todo.TodoBase
 {
    public override async Task<GetTodoItem> CreateItem(TodoItem request, ServerCallContext context)
    {

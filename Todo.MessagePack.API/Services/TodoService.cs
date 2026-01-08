@@ -1,0 +1,15 @@
+using MagicOnion;
+using MagicOnion.Server;
+using Todo.MessagePack.API.Protos;
+using Todo.MessagePack.API.Repositories;
+
+namespace Todo.MessagePack.API.Services;
+
+public class TodoService(TodoRepository repository) : ServiceBase<ITodoService>, ITodoService
+{
+    public async UnaryResult<TodoItem> GetItem(string id)
+    {
+        var todoItem = await repository.Get(id);
+        return todoItem;
+    }
+}
