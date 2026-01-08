@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gateway", "Gateway\Gateway.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Todo.API", "Todo.API\Todo.API.csproj", "{BF0453EC-003D-4592-8E9F-F85A6987CCF5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Todo.ProtobufNet.API", "Todo.ProtobufNet.API\Todo.ProtobufNet.API.csproj", "{315FDE10-6F47-40A5-9127-41380F9FC622}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,5 +23,9 @@ Global
 		{BF0453EC-003D-4592-8E9F-F85A6987CCF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BF0453EC-003D-4592-8E9F-F85A6987CCF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BF0453EC-003D-4592-8E9F-F85A6987CCF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{315FDE10-6F47-40A5-9127-41380F9FC622}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{315FDE10-6F47-40A5-9127-41380F9FC622}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{315FDE10-6F47-40A5-9127-41380F9FC622}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{315FDE10-6F47-40A5-9127-41380F9FC622}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

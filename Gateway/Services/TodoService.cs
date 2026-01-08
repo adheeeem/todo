@@ -1,10 +1,12 @@
 using Gateway.Requests;
 using Todo.API;
+using Todo.ProtobufNet.API.Services;
 
 namespace Gateway.Services;
 
-public class TodoService(Todo.API.Todo.TodoClient todoClient)
+public class TodoService(Todo.API.Todo.TodoClient todoClient, ITodoService pnTodoService)
 {
+    // using .proto
     public async Task<GetTodoItem> CreateTodoItem(TodoItemRequest request)
     {
         var todoItem = new TodoItem()
@@ -23,6 +25,17 @@ public class TodoService(Todo.API.Todo.TodoClient todoClient)
             Id = id
         };
         var todoItem = await todoClient.GetItemAsync(getTodoItem);
+        return todoItem;
+    }
+
+    // using protobuf-net
+    public async Task<Todo.ProtobufNet.API.Protos.TodoItem> PnGetTodoItem(string id)
+    {
+        var getTodoItem = new Todo.ProtobufNet.API.Protos.GetTodoItem()
+        {
+            Id = id
+        };
+        var todoItem = await pnTodoService.GetItem(getTodoItem);
         return todoItem;
     }
 }

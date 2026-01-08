@@ -7,19 +7,22 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0"/>
-        <PackageReference Include="Grpc.Tools" Version="2.64.0" PrivateAssets="All"/>
-        <PackageReference Include="Google.Protobuf" Version="3.27.0"/>
+        <PackageReference Include="Grpc.Net.Client" Version="2.76.0" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+        <PackageReference Include="Grpc.Tools" Version="2.64.0" PrivateAssets="All" />
+        <PackageReference Include="Google.Protobuf" Version="3.27.0" />
+        <PackageReference Include="protobuf-net.Grpc.ClientFactory" Version="1.2.2" />
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\Todo.API\Todo.API.csproj" />
+      <ProjectReference Include="..\Todo.ProtobufNet.API\Todo.ProtobufNet.API.csproj" />
     </ItemGroup>
-    
+
     <ItemGroup>
-        <Protobuf Include="..\Todo.API\Protos\greet.proto" GrpcServices="Client"/>
+        <Protobuf Include="..\Todo.API\Protos\greet.proto" GrpcServices="Client" />
     </ItemGroup>
-    
+
     <ItemGroup>
       <Folder Include="Responses\" />
     </ItemGroup>

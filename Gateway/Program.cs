@@ -1,5 +1,6 @@
 using Gateway.Requests;
-using Gateway.Services;
+using ProtoBuf.Grpc.ClientFactory;
+using Todo.ProtobufNet.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,8 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+// with .proto file
 builder.Services.AddGrpcClient<Todo.API.Todo.TodoClient>(o => o.Address = new Uri("http://localhost:5069"));
-builder.Services.AddScoped<TodoService>();
+builder.Services.AddScoped<Gateway.Services.TodoService>();
+
+// with protobuf-net
+builder.Services.AddCodeFirstGrpcClient<ITodoService>(options =>
+{
+    options.Address = new Uri("http://localhost:5214");
+});
 
 var app = builder.Build();
 
@@ -21,9 +29,12 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapPost("/todo",
-        (TodoItemRequest request, TodoService todoService) => todoService.CreateTodoItem(request))
-    .WithName("Create todo");
+        (TodoItemRequest request, Gateway.Services.TodoService todoService) => todoService.CreateTodoItem(request))
+    .WithName("Create todo with .proto");
 
-app.MapGet("/todo/{id}", (string id, TodoService todoService) => todoService.GetTodoItem(id))
-    .WithName("Get todo");
+app.MapGet("/todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.GetTodoItem(id))
+    .WithName("Get todo with .proto");
+
+app.MapGet("/pn-todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.PnGetTodoItem(id))
+        .WithName("Get todo with protobuf-net");
 app.Run();
