@@ -5,7 +5,8 @@ using Todo.MessagePack.API.Repositories;
 
 namespace Todo.MessagePack.API.Services;
 
-public class TodoService(TodoRepository repository) : ServiceBase<ITodoService>, ITodoService
+public class TodoService(TodoRepository repository)
+    : ServiceBase<ITodoServiceWithMessagePack>, ITodoServiceWithMessagePack
 {
     public async UnaryResult<TodoItem> GetItem(string id)
     {

@@ -1,4 +1,5 @@
 using Gateway.Requests;
+using Grpc.Net.Client;
 using ProtoBuf.Grpc.ClientFactory;
 using Todo.ProtobufNet.API.Services;
 
@@ -16,6 +17,12 @@ builder.Services.AddScoped<Gateway.Services.TodoService>();
 builder.Services.AddCodeFirstGrpcClient<ITodoService>(options =>
 {
     options.Address = new Uri("http://localhost:5214");
+});
+
+// magic onion
+builder.Services.AddGrpcClient<Todo.MessagePack.API.Services.ITodoServiceWithMessagePack>(o =>
+{
+    o.Address = new Uri("http://localhost:5226");
 });
 
 var app = builder.Build();
@@ -37,4 +44,7 @@ app.MapGet("/todo/{id}", (string id, Gateway.Services.TodoService todoService) =
 
 app.MapGet("/pn-todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.PnGetTodoItem(id))
         .WithName("Get todo with protobuf-net");
+
+app.MapGet("/mp-todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.PnGetTodoItem(id))
+    .WithName("Get todo with message pack & magic onion");
 app.Run();

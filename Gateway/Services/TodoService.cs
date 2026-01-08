@@ -4,7 +4,10 @@ using Todo.ProtobufNet.API.Services;
 
 namespace Gateway.Services;
 
-public class TodoService(Todo.API.Todo.TodoClient todoClient, ITodoService pnTodoService)
+public class TodoService(
+    Todo.API.Todo.TodoClient todoClient,
+    ITodoService pnTodoService,
+    Todo.MessagePack.API.Services.ITodoServiceWithMessagePack mpTodoService)
 {
     // using .proto
     public async Task<GetTodoItem> CreateTodoItem(TodoItemRequest request)
@@ -36,6 +39,13 @@ public class TodoService(Todo.API.Todo.TodoClient todoClient, ITodoService pnTod
             Id = id
         };
         var todoItem = await pnTodoService.GetItem(getTodoItem);
+        return todoItem;
+    }
+    
+    // using message pack & magic onion
+    public async Task<Todo.MessagePack.API.Protos.TodoItem> MoGetTodoItem(string id)
+    {
+        var todoItem = await mpTodoService.GetItem(id);
         return todoItem;
     }
 }
