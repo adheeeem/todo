@@ -16,11 +16,14 @@ public class TodoRepository(IConnectionMultiplexer redis)
         return item.Id;
     }
 
-    public async Task<TodoItem> Get(string id)
+    public async Task<TodoItem?> Get(string id)
     {
         var todoItemString = await _database.StringGetAsync($"{Prefix}:{id}");
 
-        var todoItem = JsonSerializer.Deserialize<TodoItem>((string)todoItemString,
+        if (todoItemString.IsNullOrEmpty)
+            return null;
+
+        var todoItem = JsonSerializer.Deserialize<TodoItem>((string)todoItemString!,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
         return todoItem;

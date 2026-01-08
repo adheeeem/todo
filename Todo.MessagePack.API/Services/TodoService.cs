@@ -11,6 +11,8 @@ public class TodoService(TodoRepository repository)
     public async UnaryResult<TodoItem> GetItem(string id)
     {
         var todoItem = await repository.Get(id);
+        if (todoItem == null)
+            throw new InvalidOperationException("Todo item not found");
         return todoItem;
     }
 }

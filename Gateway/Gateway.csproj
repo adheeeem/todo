@@ -16,7 +16,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Todo.API\Todo.API.csproj" />
       <ProjectReference Include="..\Todo.ProtobufNet.API\Todo.ProtobufNet.API.csproj" />
         <ProjectReference Include="..\Todo.MessagePack.API\Todo.MessagePack.API.csproj" />
     </ItemGroup>

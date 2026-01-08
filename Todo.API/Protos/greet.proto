@@ -1,6 +1,5 @@
 syntax = "proto3";
 
-import "google/protobuf/empty.proto";
 option csharp_namespace = "Todo.API";
 
 package greet;
