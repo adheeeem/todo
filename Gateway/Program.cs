@@ -20,9 +20,10 @@ builder.Services.AddCodeFirstGrpcClient<ITodoService>(options =>
 });
 
 // magic onion
-builder.Services.AddGrpcClient<Todo.MessagePack.API.Services.ITodoServiceWithMessagePack>(o =>
+builder.Services.AddSingleton(provider =>
 {
-    o.Address = new Uri("http://localhost:5226");
+    var channel = GrpcChannel.ForAddress("http://localhost:5226");
+    return MagicOnion.Client.MagicOnionClient.Create<Todo.MessagePack.API.Services.ITodoServiceWithMessagePack>(channel);
 });
 
 var app = builder.Build();
@@ -45,6 +46,6 @@ app.MapGet("/todo/{id}", (string id, Gateway.Services.TodoService todoService) =
 app.MapGet("/pn-todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.PnGetTodoItem(id))
         .WithName("Get todo with protobuf-net");
 
-app.MapGet("/mp-todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.PnGetTodoItem(id))
+app.MapGet("/mp-todo/{id}", (string id, Gateway.Services.TodoService todoService) => todoService.MoGetTodoItem(id))
     .WithName("Get todo with message pack & magic onion");
 app.Run();
